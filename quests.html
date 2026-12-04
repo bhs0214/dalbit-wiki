@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>의뢰 게시판 — 이름 미정</title>
+<meta name="description" content="저승과 이승이 뒤섞인 뒤 마지막으로 남은 도시. 그곳에서 살아가는 사람과 영물의 이야기예요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="이름 미정">
+<meta property="og:title" content="의뢰 게시판 — 이름 미정">
+<meta property="og:description" content="저승과 이승이 뒤섞인 뒤 마지막으로 남은 도시.">
+<meta property="og:url" content="https://xn--2j1b67omb.site/quests.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#17110c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📜</text></svg>">
+<script>try{var t=localStorage.getItem('dalbit-theme');document.documentElement.dataset.theme=t||'dark';}catch(e){document.documentElement.dataset.theme='dark';}</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="style.css?v=20261204o">
+<!-- 본문 글꼴(Pretendard)은 PC 폭에서만 내려받음 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="(min-width: 901px)">
+<!-- 제목용 명조: 첫 화면을 막지 않도록 늦게 켬 -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&display=swap" media="print" onload="this.media='all'">
+</head>
+<body class="p-quests site2 z-inn">
+<div class="scrim"></div>
+<aside class="side">
+  <a class="ws" href="index.html"><span>이름 미정<small>마지막 도시</small></span></a>
+  <nav class="nav"><div class="grp big">플레이어 안내</div><a href="guide.html" class="">어서 와</a><a href="make.html" class="">캐릭터 만들기</a><a href="characters.html" class="">캐릭터 목록 · 신청</a><a href="quests.html" class="on">의뢰 게시판</a><div class="grp big">세계관</div><a href="world.html" class="">세계</a><a href="city.html" class="">도시</a><a href="gate.html" class="">게이트</a><a href="inn.html" class="">여관</a><a href="skill.html" class="">술식</a></nav>
+  <div class="side-foot"><a href="index.html">이름 미정</a><a class="adm" href="admin.html" title="관리">🗝</a></div>
+</aside>
+<main>
+  <div class="top">
+    <button class="menu" aria-label="메뉴">☰</button>
+    <div class="crumb"><a href="index.html">이름 미정</a><span class="sep">/</span><a href="quests.html">의뢰 게시판</a></div>
+    <span class="sp"></span>
+    <button class="theme" aria-label="테마 전환">☾</button>
+  </div>
+  <div class="cover2 c-inn"><span class="lamp" aria-hidden="true"></span></div>
+  <div class="page">
+    <div class="titlerow"><span class="tmark" aria-hidden="true"></span><h1 class="title">의뢰 게시판</h1></div>
+    <article class="doc page-quests">
+<p>지금 여관에 올라와 있는 의뢰예요. 하고 싶은 의뢰가 있으면 방에서 말해 주세요.</p>
+
+<div id="q-open" class="board"><div class="empty board-empty">불러오는 중…</div></div>
+
+<h2 id="q-done-h" style="display:none">끝난 의뢰</h2>
+<div id="q-done" class="board"></div>
+
+<script>
+const APPLY_URL = 'https://script.google.com/macros/s/AKfycbyGJo19be26sFv4Xb6d5jCg_V0ncwXQgCrxczcI5Qnzvo0DJDGEv1umaStNCaBTgAf7/exec';
+function esc(s){return (s==null?'':String(s)).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function inl(s){ return esc(s).replace(/==([^\s=](?:[^=\n]*?[^\s=])?)==/g,'<mark>$1</mark>').replace(/\*\*([^\s*](?:[^*\n]*?[^\s*])?)\*\*/g,'<b>$1</b>'); }
+function fmt(b){
+  return (b||'').replace(/\r/g,'').split(/\n{2,}/).map(p=>{
+    p=p.trim(); if(!p) return '';
+    if(p.startsWith('> ')) return '<div class="quote"><p>'+p.split('\n').map(l=>inl(l.replace(/^>\s?/,''))).join('<br>')+'</p></div>';
+    if(/^[-*]\s/.test(p)) return '<ul>'+p.split('\n').map(l=>'<li>'+inl(l.replace(/^[-*]\s+/,''))+'</li>').join('')+'</ul>';
+    return '<p>'+p.split('\n').map(inl).join('<br>')+'</p>';
+  }).join('');
+}
+const bare=t=>String(t||'').replace(/^\s*\[[^\]]{1,10}\]\s*/,'');
+// 의뢰 정보는 본문 첫 줄 "[의뢰] 종류=…; 등급=…; 의뢰인=…; 보상=…; 상태=…" 에 들어 있음 (등급 칸 = 층)
+function questOf(n){
+  const m=/^\[의뢰\]\s*([^\n]*)\n?([\s\S]*)$/.exec((n.body||'').replace(/\r/g,''));
+  const q={type:'',floor:'',client:'',reward:'',status:'모집 중',rest:n.body||''};
+  if(!m) return q;
+  m[1].split(';').forEach(p=>{ const [k,...v]=p.split('='); const val=v.join('=').trim(); const key={종류:'type',등급:'floor',층:'floor',의뢰인:'client',보상:'reward',상태:'status'}[(k||'').trim()]; if(key&&val) q[key]=val; });
+  q.rest=m[2]; return q;
+}
+const QS={'모집 중':'qs-open','진행 중':'qs-going','완료':'qs-done'};
+function note(n){
+  const q=questOf(n);
+  return `<article class="qnote"><div class="news-head"><span class="qfloor">${esc(q.floor||'여관')}</span><span class="qtag">${esc(q.type||'의뢰')}</span><span class="sp" style="flex:1"></span><span class="qstat ${QS[q.status]||'qs-open'}">${esc(q.status)}</span></div>
+    <h3>${esc(bare(n.title))}</h3>
+    <div class="qmeta">${q.client?`<span><b>의뢰인</b>${esc(q.client)}</span>`:''}${q.reward?`<span><b>보상</b>${esc(q.reward)}</span>`:''}</div>
+    <div class="nbody">${fmt(q.rest)}</div></article>`;
+}
+(async()=>{
+  const open=document.getElementById('q-open'), done=document.getElementById('q-done');
+  try{
+    const r=await fetch(APPLY_URL+'?news=1&t='+Date.now(),{cache:'no-store'});
+    const all=(await r.json()).filter(n=>n.section==='의뢰'&&String(n.date)>='2026-12-03');   // 새 세계관이 시작된 뒤의 의뢰만
+    const a=all.filter(n=>questOf(n).status!=='완료'), d=all.filter(n=>questOf(n).status==='완료');
+    open.innerHTML=a.length?a.map(note).join(''):'<div class="empty board-empty">지금은 올라온 의뢰가 없어요.<br>새 의뢰가 생기면 여기에 올라와요.</div>';
+    if(d.length){ document.getElementById('q-done-h').style.display=''; done.innerHTML=d.map(note).join(''); }
+  }catch(e){ open.innerHTML='<div class="empty board-empty">의뢰 게시판을 불러오지 못했어요. 잠시 후 새로고침해 주세요.</div>'; }
+})();
+</script>
+    </article>
+<div class="pager"><a class="prev" href="characters.html"><small>‹ 이전</small>캐릭터 목록 · 신청</a><a class="next" href="world.html"><small>다음 ›</small>세계</a></div>
+  </div>
+</main>
+<script src="site.js?v=20261204o" defer></script>
+</body>
+</html>
