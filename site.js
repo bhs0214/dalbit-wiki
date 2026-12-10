@@ -71,19 +71,20 @@ document.querySelectorAll('pre').forEach(pre=>{
 // 술식: 속성 둘 골라 보기 (음+양이면 전등이 깜빡임)
 (function(){
   const box=document.querySelector('.elpick'); if(!box) return;
-  const out=box.querySelector('.el-msg'); let sel=[];
+  const out=box.querySelector('.el-msg'), pair=box.querySelector('.el-pair'); let sel=[];
   box.querySelectorAll('.el').forEach(b=>b.addEventListener('click',()=>{
     const k=b.dataset.k;
     if(sel.includes(k)) sel=sel.filter(x=>x!==k); else { sel.push(k); if(sel.length>2) sel.shift(); }
     box.querySelectorAll('.el').forEach(x=>{ const on=sel.includes(x.dataset.k); x.classList.toggle('on',on); x.setAttribute('aria-pressed',on); });
     const lamp=sel.includes('음')&&sel.includes('양'); box.classList.toggle('lamp',lamp);
+    if(pair) pair.innerHTML=sel.map(k=>{ const x=box.querySelector('.el[data-k="'+k+'"]'); return '<i style="--c0:'+x.style.getPropertyValue('--c0')+'">'+k+'</i>'; }).join('<em>+</em>');
     out.textContent = sel.length===0 ? '두 개를 골라 보세요.'
-      : sel.length===1 ? sel[0]+' 하나를 골랐어요. 하나 더 골라 보세요.'
-      : lamp ? '음 + 양 — 빛과 어둠이라 서로 지워져요. 아무 능력도 생기지 않고, 깜빡거리는 전등이 돼요.'
-      : sel.join(' + ')+' — 이 두 속성과 캐릭터 설정을 조합해서 관리진이 술식을 만들어 드려요.';
+      : sel.length===1 ? '하나 더 골라 보세요.'
+      : lamp ? '빛과 어둠이라 서로 지워져요. 아무 능력도 생기지 않고, 깜빡거리는 전등이 돼요.'
+      : '이 두 속성과 캐릭터 설정을 조합해서 관리진이 술식을 만들어 드려요.';
   }));
 })();
-// 지도: 처음에는 한 화면에 전체가 들어오게 맞춘다. 한 번 누르면 설명, 같은 곳을 한 번 더 누르면 그 페이지로 이동. ＋/－ 로 확대, 끌어서 이동
+// 지도: 처음에는 한 화면에 전체가 들어오게 맞춘다. 한 번 누르면 설명, 같은 곳을 한 번 더 누르면 안쪽 지도(있으면)나 그 페이지로 이동. ＋/－ 로 확대, 끌어서 이동
 document.querySelectorAll('.cmap').forEach(map=>{
   const info=map.querySelector('.minfo'), D=JSON.parse(map.querySelector('script[type="application/json"]').textContent);
   const sc=map.querySelector('.mscroll'), st=sc.querySelector('.mstage')||sc.querySelector('svg'), img=sc.querySelector('.mimg');
@@ -92,10 +93,20 @@ document.querySelectorAll('.cmap').forEach(map=>{
   let cur=null, z=1, base=0, drag=null, moved=false;
   function pick(el,go){
     const k=el.dataset.k, d=D[k]; if(!d) return;
-    if(go&&cur===k&&d.href){ location.href=d.href; return; }
+    if(go&&cur===k){ if(d.in){ inner(d.in); return; } if(d.href){ location.href=d.href; return; } }
     cur=k; els.forEach(x=>x.classList.toggle('on',x===el)); chips.forEach(c=>c.classList.toggle('on',c.dataset.k===k));
-    info.innerHTML='<b>'+d.t+'</b>'+(d.z?'<span class="mz">'+d.z+'</span>':'')+'<p>'+d.d+'</p>'+(d.href?'<a href="'+d.href+'">'+d.go+' →</a>':'');
+    info.innerHTML='<b>'+d.t+'</b>'+(d.z?'<span class="mz">'+d.z+'</span>':'')+'<p>'+d.d+'</p>'+(d.in?'<button type="button" class="min" data-in="'+d.in+'">'+(d.inlabel||'안쪽 보기')+'</button>':'')
+      +(d.href?'<a href="'+d.href+'">'+d.go+' →</a>':'')+(d.href2?'<a href="'+d.href2+'">'+d.go2+' →</a>':'');
   }
+  // 안쪽 지도: 같은 묶음(.dmaps) 안에서 도시 지도 자리에 바꿔 보여 준다
+  const box=map.closest('.dmaps');
+  function show(target){ if(!box||!target) return; [...box.children].forEach(m=>{ if(m.classList.contains('cmap')) m.hidden=m!==target; });
+    target.dispatchEvent(new Event('mapshow')); const r=target.getBoundingClientRect(); if(r.top<56||r.top>innerHeight*.5) window.scrollTo({top:r.top+window.scrollY-64,behavior:'smooth'}); }
+  function inner(name){ show(box&&box.querySelector('.cmap[data-d="'+name+'"]')); }
+  info.addEventListener('click',e=>{ const b=e.target.closest('.min'); if(b) inner(b.dataset.in); });
+  map.querySelector('.mback')?.addEventListener('click',e=>{ const up=e.currentTarget.dataset.in; if(up) inner(up); else show(box&&box.querySelector('.cmap:not([data-d])')); });   // 위 지도로 (없으면 도시 지도로)
+  map.querySelectorAll('.mfl').forEach(b=>b.addEventListener('click',()=>{ if(!b.classList.contains('on')) inner(b.dataset.in); }));          // 위 막대의 층 버튼
+  if(map.dataset.d&&new URLSearchParams(location.search).get('in')===map.dataset.d) setTimeout(()=>show(map),0);
   els.forEach(el=>{
     el.addEventListener('click',e=>{ e.stopPropagation(); pick(el,true); });
     el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(el,true); } });
@@ -136,3 +147,39 @@ document.querySelectorAll('.fmaps').forEach(box=>{
   }));
   const want=new URLSearchParams(location.search).get('map'); if(want){ const t=tabs.find(x=>x.dataset.f===want); if(t) t.click(); }
 });
+
+// ── 2026-12-10 다듬기 ──
+// 사이드바에 지금 보는 페이지의 목차를 펼치고 읽는 위치를 표시한다. 위 막대에는 읽은 만큼 차는 줄, 오른쪽 아래에는 '맨 위로' 버튼
+(function(){
+  const nav=document.querySelector('.nav'), top=document.querySelector('.top'); if(!nav||!top) return;
+  const share=!!document.querySelector('.route');                       // 한 장짜리 미리보기인지
+  const scope=()=>document.querySelector('.route:not([hidden])')||document;
+  let heads=[], links=[], sub=null;
+  function build(){
+    if(sub){ sub.remove(); sub=null; } heads=[]; links=[];
+    const on=nav.querySelector('a.on'); if(!on) return;
+    heads=[...scope().querySelectorAll('.doc > h2[id]')]; if(heads.length<3){ heads=[]; return; }
+    sub=document.createElement('div'); sub.className='subnav';
+    heads.forEach(h=>{ const a=document.createElement('a'); a.href='#'+h.id; a.textContent=h.textContent.trim();
+      a.addEventListener('click',e=>{ e.preventDefault();
+        window.scrollTo({top:h.getBoundingClientRect().top+window.scrollY-62,behavior:'smooth'});
+        if(!share) history.replaceState(null,'','#'+h.id);
+        toggleSide(false); });
+      sub.appendChild(a); links.push(a); });
+    on.after(sub);
+  }
+  const bar=document.createElement('div'); bar.className='rprog'; bar.innerHTML='<i></i>'; top.appendChild(bar);
+  const up=document.createElement('button'); up.type='button'; up.className='totop'; up.setAttribute('aria-label','맨 위로'); up.textContent='↑'; document.body.appendChild(up);
+  up.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  let tick=false;
+  function paint(){ tick=false;
+    const max=document.documentElement.scrollHeight-window.innerHeight, y=window.scrollY;
+    bar.firstChild.style.transform='scaleX('+(max>40?Math.min(1,y/max):0)+')';
+    up.classList.toggle('on',y>window.innerHeight*.9);
+    if(links.length){ let cur=-1; heads.forEach((h,i)=>{ if(h.getBoundingClientRect().top<=96) cur=i; }); links.forEach((a,i)=>a.classList.toggle('cur',i===cur)); }
+  }
+  const req=()=>{ if(!tick){ tick=true; requestAnimationFrame(paint); } };
+  window.addEventListener('scroll',req,{passive:true}); window.addEventListener('resize',req);
+  window.addEventListener('routeshow',()=>setTimeout(()=>{ build(); paint(); },0));
+  build(); paint();
+})();

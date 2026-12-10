@@ -3,31 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>캐릭터 만들기 — 이름 미정</title>
-<meta name="description" content="저승과 이승이 뒤섞인 뒤 마지막으로 남은 도시. 그곳에서 살아가는 사람과 영물의 이야기예요.">
+<title>캐릭터 만들기 · 마지막 도시</title>
+<meta name="description" content="등록 서류예요. 종족 · 역할군 · 속성을 정해요">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="이름 미정">
-<meta property="og:title" content="캐릭터 만들기 — 이름 미정">
-<meta property="og:description" content="저승과 이승이 뒤섞인 뒤 마지막으로 남은 도시.">
+<meta property="og:site_name" content="마지막 도시">
+<meta property="og:title" content="캐릭터 만들기 · 마지막 도시">
+<meta property="og:description" content="등록 서류예요. 종족 · 역할군 · 속성을 정해요">
 <meta property="og:url" content="https://xn--2j1b67omb.site/make.html">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://xn--2j1b67omb.site/og-city.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://xn--2j1b67omb.site/og-city.jpg">
 <meta name="theme-color" content="#12131a">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b1d33'/%3E%3Ccircle cx='40' cy='24' r='14' fill='%23f3ecd2'/%3E%3Cpath d='M0 64V46h9v-9h10v13h7V34h11v18h8V42h10v-6h9v28z' fill='%2308090f'/%3E%3Crect x='30' y='40' width='3' height='4' fill='%23f1c877'/%3E%3Crect x='13' y='43' width='3' height='4' fill='%23f1c877'/%3E%3Crect x='49' y='48' width='3' height='4' fill='%23f1c877'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icon-180.png">
 <script>try{var t=localStorage.getItem('dalbit-theme');document.documentElement.dataset.theme=t||'dark';}catch(e){document.documentElement.dataset.theme='dark';}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261204o">
+<link rel="stylesheet" href="style.css?v=20261211e">
 <!-- 본문 글꼴(Pretendard)은 PC 폭에서만 내려받음 -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="(min-width: 901px)">
 <!-- 제목용 명조: 첫 화면을 막지 않도록 늦게 켬 -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&display=swap" media="print" onload="this.media='all'">
 </head>
 <body class="p-make site2 z-city">
 <div class="scrim"></div>
 <aside class="side">
   <a class="ws" href="index.html"><span>이름 미정<small>마지막 도시</small></span></a>
   <nav class="nav"><div class="grp big">플레이어 안내</div><a href="guide.html" class="">어서 와</a><a href="make.html" class="on">캐릭터 만들기</a><a href="characters.html" class="">캐릭터 목록 · 신청</a><a href="quests.html" class="">의뢰 게시판</a><div class="grp big">세계관</div><a href="world.html" class="">세계</a><a href="city.html" class="">도시</a><a href="gate.html" class="">게이트</a><a href="inn.html" class="">여관</a><a href="skill.html" class="">술식</a></nav>
-  <div class="side-foot"><a href="index.html">이름 미정</a><a class="adm" href="admin.html" title="관리">🗝</a></div>
+  <div class="side-foot"><a href="index.html">이름 미정</a><a class="adm" href="admin.html">관리</a></div>
 </aside>
 <main>
   <div class="top">
@@ -41,7 +46,7 @@
     <div class="titlerow"><span class="tmark" aria-hidden="true"></span><h1 class="title">캐릭터 만들기</h1></div>
     <article class="doc page-make">
 <p>캐릭터를 만들 때 내는 서류예요. 아래 네 가지만 정하면 돼요.</p>
-<div class="paper"><div class="paper-top"><span>서식 제1호</span><span>여관 접수대 제출용</span></div><h2 class="paper-title">등 록 서 류</h2><ol class="paper-list"><li><b>종족</b>영물 · 인간 · 요괴 中 하나를 택한다.</li><li><b>역할군</b>전투에 나서는 자는 다섯 역할군 中 하나를 택한다. 전투에 나서지 않는 자는 비워 둔다.</li><li><b>속성</b>음양오행 中 2개를 택한다.</li><li><b>인적 사항</b>이름 · 성별 · 나이 · 키와 몸무게를 기재한다. 과거사는 선택 사항이다.</li></ol><h3><i>제1항</i>종족</h3><table><thead><tr><th></th><th>게이트 안에서</th><th>이승에서</th></tr></thead><tbody><tr><th>영물</th><td>뱃삯을 내지 않는다. 대신 내려갈수록 몸이 변한다.</td><td>계약 또는 저승차사의 패가 있어야 돌아다닐 수 있다.</td></tr><tr><th>인간</th><td>어느 층에서든 바로 나올 수 있다. 대신 뱃삯으로 기억을 잃는다.</td><td>본래 사는 곳이다.</td></tr><tr><th>요괴</th><td colspan="2" class="tbd">정하는 중</td></tr></tbody></table><p class="paper-ref">자세한 내용 → <a href="gate.html">게이트</a></p><h3><i>제2항</i>역할군</h3><p>게이트 안에서 쓸 수 있는 능력은 택한 역할군에 따라 정해진다.</p><table class="roles"><thead><tr><th>역할군</th><th>맡는 일</th><th></th></tr></thead><tbody><tr><th>개척자<small>開拓者</small></th><td>탐사대의 선두에서 길을 열고 근접 전투를 담당<small class="posm">전사 포지션</small></td><td class="pos">전사 포지션</td></tr><tr><th>투척자<small>投擲者</small></th><td>원거리에서 투사체와 무기를 이용해 공격<small class="posm">원거리 딜러 포지션</small></td><td class="pos">원거리 딜러 포지션</td></tr><tr><th>등명자<small>燈明者</small></th><td>탐사대의 방향을 잡고 지휘 · 지원 · 치유 담당<small class="posm">버퍼, 힐러 포지션</small></td><td class="pos">버퍼, 힐러 포지션</td></tr><tr><th>척후자<small>斥候者</small></th><td>지형, 유적, 함정과 적의 정보를 조사<small class="posm">암살자 포지션</small></td><td class="pos">암살자 포지션</td></tr><tr><th>주술사<small>呪術師</small></th><td>영력과 술식을 활용해 전투 및 환경에 대응<small class="posm">마법사 포지션</small></td><td class="pos">마법사 포지션</td></tr></tbody></table><h3><i>제3항</i>속성</h3><p>음 · 양 · 화 · 수 · 목 · 금 · 토 中 2개를 택한다. 술식은 택한 속성과 캐릭터 설정에 따라 관리진이 작성한다.</p><p class="paper-ref">자세한 내용 → <a href="skill.html">술식</a></p><h3><i>제4항</i>기재 양식</h3><pre>이름 :
+<div class="paper"><div class="paper-top"><span>서식 제1호</span><span>여관 카운터 제출용</span></div><h2 class="paper-title">등 록 서 류</h2><ol class="paper-list"><li><b>종족</b>영물 · 인간 · 요괴 中 하나를 택한다.</li><li><b>역할군</b>전투에 나서는 자는 다섯 역할군 中 하나를 택한다. 전투에 나서지 않는 자는 비워 둔다.</li><li><b>속성</b>음양오행 中 2개를 택한다.</li><li><b>인적 사항</b>이름 · 성별 · 나이 · 키와 몸무게를 기재한다. 과거사는 선택 사항이다.</li></ol><h3><i>제1항</i>종족</h3><table><thead><tr><th></th><th>게이트 안에서</th><th>이승에서</th></tr></thead><tbody><tr><th>영물</th><td>뱃삯을 내지 않는다. 대신 내려갈수록 몸이 변한다.</td><td>계약 또는 저승차사의 패가 있어야 돌아다닐 수 있다.</td></tr><tr><th>인간</th><td>패가 있으면 어느 층에서든 바로 나올 수 있다. 대신 뱃삯으로 기억을 잃는다.</td><td>본래 사는 곳이다.</td></tr><tr><th>요괴</th><td colspan="2" class="tbd">정하는 중</td></tr></tbody></table><p class="paper-ref">자세한 내용 → <a href="gate.html">게이트</a></p><h3><i>제2항</i>역할군</h3><p>게이트 안에서 쓸 수 있는 능력은 택한 역할군에 따라 정해진다.</p><table class="roles"><thead><tr><th>역할군</th><th>맡는 일</th><th></th></tr></thead><tbody><tr><th>개척자<small>開拓者</small></th><td>탐사대의 선두에서 길을 열고 근접 전투를 담당<small class="posm">전사 포지션</small></td><td class="pos">전사 포지션</td></tr><tr><th>투척자<small>投擲者</small></th><td>원거리에서 투사체와 무기를 이용해 공격<small class="posm">원거리 딜러 포지션</small></td><td class="pos">원거리 딜러 포지션</td></tr><tr><th>등명자<small>燈明者</small></th><td>탐사대의 방향을 잡고 지휘 · 지원 · 치유 담당<small class="posm">버퍼, 힐러 포지션</small></td><td class="pos">버퍼, 힐러 포지션</td></tr><tr><th>척후자<small>斥候者</small></th><td>지형, 유적, 함정과 적의 정보를 조사<small class="posm">암살자 포지션</small></td><td class="pos">암살자 포지션</td></tr><tr><th>주술사<small>呪術師</small></th><td>영력과 술식을 활용해 전투 및 환경에 대응<small class="posm">마법사 포지션</small></td><td class="pos">마법사 포지션</td></tr></tbody></table><h3><i>제3항</i>속성</h3><p>음 · 양 · 화 · 수 · 목 · 금 · 토 中 2개를 택한다. 술식은 택한 속성과 캐릭터 설정에 따라 관리진이 작성한다.</p><p class="paper-ref">자세한 내용 → <a href="skill.html">술식</a></p><h3><i>제4항</i>기재 양식</h3><pre>이름 :
 종족 : (영물 / 인간 / 요괴)
 성별 :
 나이 :
@@ -49,11 +54,11 @@
 역할군 : (전투에 나서지 않으면 비워 둔다)
 음양오행 : (2개)
 과거사 : (선택)</pre><div class="paper-foot"><p><b>비고</b> 이승에서 얼마나 강했는지는 기재하지 않아도 된다. 게이트 안에서는 누구나 비슷해진다.</p><span class="stamp" aria-hidden="true">접수</span></div></div>
-<p>다 적었으면 → <a href="characters.html">캐릭터 목록</a>에서 신청해 주세요. 관리진이 확인한 뒤에 올라가요.</p>
+<p>다 적었으면 <a href="characters.html">캐릭터 목록</a>에서 신청해 주세요. 관리진이 확인한 뒤에 목록에 올라가요.</p>
     </article>
-<div class="pager"><a class="prev" href="guide.html"><small>‹ 이전</small>어서 와</a><a class="next" href="characters.html"><small>다음 ›</small>캐릭터 목록 · 신청</a></div>
+<div class="pager"><a class="prev" href="guide.html"><small>‹ 이전</small>어서 와</a><a class="next" href="characters.html"><small>다음 ›</small>캐릭터 목록 · 신청</a></div><footer class="foot"><div class="fl"><b>이름 미정</b><span>마지막 도시</span></div><nav><a href="guide.html">어서 와</a><a href="make.html">캐릭터 만들기</a><a href="characters.html">캐릭터 목록</a><a href="quests.html">의뢰 게시판</a></nav></footer>
   </div>
 </main>
-<script src="site.js?v=20261204o" defer></script>
+<script src="site.js?v=20261211e" defer></script>
 </body>
 </html>
