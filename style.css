@@ -1347,3 +1347,7 @@ html[data-theme=light] .mfl.on{color:#fffaf0}
 .comic .who{display:inline-block;margin-right:10px;padding:0 8px;background:#1b1712;color:#f6e6bd;font-size:12.5px;font-weight:900;letter-spacing:.14em;vertical-align:2px}
 @media(min-width:1180px){ .comic .cbx{font-size:16px} .comic .cp0 .cbx{font-size:18.5px} }
 @media(max-width:700px){ .comic .cbx,.comic .cp0 .cbx{transform:none;font-size:15px;padding:0} .comic .cbx strong{background:none} .comic .cp0 .cbx{position:static} }
+
+/* 층 지도 아래: 도감으로 가는 줄 (도감이 있는 빌드에서만 나온다) */
+.mdex{margin:0;padding:10px 14px 12px;border-top:1px solid var(--border);font-size:13.5px}
+.mdex a{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
