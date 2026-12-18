@@ -1351,3 +1351,17 @@ html[data-theme=light] .mfl.on{color:#fffaf0}
 /* 층 지도 아래: 도감으로 가는 줄 (도감이 있는 빌드에서만 나온다) */
 .mdex{margin:0;padding:10px 14px 12px;border-top:1px solid var(--border);font-size:13.5px}
 .mdex a{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+
+/* ── 게이트: 열차 그림 ───────────────────────── */
+.trainart{margin:20px 0 24px}
+.trainart svg{display:block;width:100%;height:auto}
+.trainart img{display:block;width:100%;height:auto;border:1px solid #1c2a42}
+.trainart figcaption{margin-top:9px;font-size:13.5px;line-height:1.6;color:var(--text3)}
+.trainart .twinkle{animation:tw 3.4s ease-in-out infinite}
+.trainart .twinkle.b{animation-delay:1.3s}.trainart .twinkle.c{animation-delay:2.2s}
+.trainart .drift{animation:drift 9s ease-in-out infinite}
+.trainart .bob{animation:trbob .9s ease-in-out infinite alternate}
+.trainart .whl{transform-box:fill-box;transform-origin:center;animation:trspin 2.4s linear infinite}
+@keyframes trbob{from{translate:0 0}to{translate:0 -5px}}
+@keyframes trspin{to{rotate:360deg}}
+@media (prefers-reduced-motion:reduce){ .trainart .twinkle,.trainart .drift,.trainart .bob,.trainart .whl{animation:none} }
