@@ -59,7 +59,7 @@ document.querySelectorAll('pre').forEach(pre=>{
 });
 
 // ── 새판 전용 ──
-// 게이트: 오른쪽 깊이 눈금 (지금 보고 있는 층까지 불이 들어옴)
+// 틈 너머: 오른쪽 깊이 눈금 (지금 보고 있는 층까지 불이 들어옴)
 (function(){
   const fl=document.querySelectorAll('.floor[data-n]'), m=document.querySelector('.fmeter');
   if(!fl.length||!m||!('IntersectionObserver' in window)) return;
