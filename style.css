@@ -1365,3 +1365,13 @@ html[data-theme=light] .mfl.on{color:#fffaf0}
 @keyframes trbob{from{translate:0 0}to{translate:0 -5px}}
 @keyframes trspin{to{rotate:360deg}}
 @media (prefers-reduced-motion:reduce){ .trainart .twinkle,.trainart .drift,.trainart .bob,.trainart .whl{animation:none} }
+
+/* ── 받은 그림을 쓰는 지도(영물 마을 · 종이 숲 · 시장): 큰 이름표가 곧 누르는 자리 ── */
+.rmap .mspot.s-art text{font-family:var(--sans,inherit);font-size:20px;font-weight:700;fill:#fff;stroke:none;letter-spacing:.02em}
+.rmap .mspot.s-art .ring{stroke:#fff;stroke-width:2.4;stroke-dasharray:none}
+.rmap .mspot.s-art:hover .lbp,.rmap .mspot.s-art.on .lbp{fill-opacity:1}
+.rmap .mspot.s-art.on .lbp{stroke:#fff}
+/* 좁은 화면에서는 지도를 화면 끝까지 넓힌다 */
+@media(max-width:900px){ .dmaps{margin-left:-20px;margin-right:-20px} .dmaps .cmap{border-radius:0;border-left:0;border-right:0} }
+/* 전체 보기일 때는 밀 것이 없으니 스크롤 막대를 감춘다 */
+.cmap.ov .mscroll{overflow:hidden}
