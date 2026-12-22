@@ -9,9 +9,9 @@ R.init=function(cv){
   P.ao=program(fs,SH.ao_fs,'ao');P.blur=program(fs,SH.blur_fs,'blur');P.amb=program(fs,SH.amb_fs,'ambient');P.light=program(SH.light_vs,SH.light_fs,'light');P.ssr=program(fs,SH.ssr_fs,'ssr');P.part=program(SH.part_vs,SH.part_fs,'particle');
   P.rain=program(SH.rain_vs,SH.rain_fs,'rain');P.down=program(fs,SH.down_fs,'down');P.up=program(fs,SH.up_fs,'up');P.fin=program(fs,SH.final_fs,'final');P.fxaa=program(fs,SH.fxaa_fs,'fxaa');P.copy=program(fs,SH.copy_fs,'copy');
   R.empty=gl.createVertexArray();R.noise=R.mkNoise();
-  const S=R.SM=MOB?1024:2048;R.shT=tex(S,S,gl.DEPTH_COMPONENT32F,gl.DEPTH_COMPONENT,gl.FLOAT,{filter:gl.LINEAR});gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_COMPARE_FUNC,gl.LEQUAL);R.shF=fbo([],R.shT);
+  const S=R.SM=MOB?RUN.lite?512:1024:2048;R.shT=tex(S,S,gl.DEPTH_COMPONENT32F,gl.DEPTH_COMPONENT,gl.FLOAT,{filter:gl.LINEAR});gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_COMPARE_FUNC,gl.LEQUAL);R.shF=fbo([],R.shT);
   // 빛·알갱이 묶음
-  R.maxL=420;R.lb=new Float32Array(R.maxL*12);R.lvao=gl.createVertexArray();gl.bindVertexArray(R.lvao);R.lvb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,R.lvb);gl.bufferData(gl.ARRAY_BUFFER,R.lb.byteLength,gl.DYNAMIC_DRAW);
+  R.maxL=MOB?[260,180,120,90][RUN.lite]:420;R.lb=new Float32Array(R.maxL*12);R.lvao=gl.createVertexArray();gl.bindVertexArray(R.lvao);R.lvb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,R.lvb);gl.bufferData(gl.ARRAY_BUFFER,R.lb.byteLength,gl.DYNAMIC_DRAW);
   for(let i=0;i<3;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,4,gl.FLOAT,false,48,i*16);gl.vertexAttribDivisor(i,1);}
   R.maxP=6000;R.pb=new Float32Array(R.maxP*12);R.pvao=gl.createVertexArray();gl.bindVertexArray(R.pvao);R.pvb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,R.pvb);gl.bufferData(gl.ARRAY_BUFFER,R.pb.byteLength,gl.DYNAMIC_DRAW);
   for(let i=0;i<3;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,4,gl.FLOAT,false,48,i*16);gl.vertexAttribDivisor(i,1);}

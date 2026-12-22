@@ -101,7 +101,7 @@ class Head{
   }
 }
 // 얼굴 그림. 가로 네 칸: 위쪽(눈) 0 뜬눈 1 감은눈 2 반쯤 3 크게 / 아래쪽(입) 0 다문 1 조금 2 크게 3 웃는
-function faceAtlas(){const C=512,x=document.createElement('canvas').getContext('2d');x.canvas.width=C*5;x.canvas.height=C*13;
+function faceAtlas(){const C=MOB?RUN.lite>1?160:256:512,x=document.createElement('canvas').getContext('2d');x.canvas.width=C*5;x.canvas.height=C*13;
   // i 눈동자(어두움·가운데·밝음), b 눈썹·속눈썹, w 반너비, h 높이, t 눈꼬리, l 속눈썹 길이, bl 볼 홍조, by 눈썹 높이, ba 눈썹 기울기, bw 눈썹 두께, m 입 너비
   // sh 눈두덩 빛깔, lp 입술 빛깔, dr 눈꺼풀 내려앉음, nb 콧등 홍조, sk 한쪽만 올라간 웃음
   const F=[{i:['#1d1a22','#4a4652','#9d98a6'],b:'#241a18',w:14.4,h:7,t:1.2,ro:2,l:.32,by:16.6,ba:1.6,bw:3.7,m:10.4},
@@ -149,7 +149,7 @@ function faceAtlas(){const C=512,x=document.createElement('canvas').getContext('
       const up=()=>{x.moveTo(-W,Lo*.42);x.bezierCurveTo(-W*.98,-HU*.5,-W*.62,-HU*1.0,-W*.08,-HU*1.01);x.bezierCurveTo(W*.5,-HU*1.02,W*.92,-HU*.62,W,-t);};
       const lo=()=>{x.bezierCurveTo(W*.94,Lo*.62,W*.66,Lo*1.0,W*.16,Lo);x.bezierCurveTo(-W*.4,Lo*1.02,-W*.86,Lo*.86,-W,Lo*.42);};
       const lash=x.createLinearGradient(-W,0,W*1.2,0);lash.addColorStop(0,f.lc||'#7a3a34');lash.addColorStop(.26,f.b);lash.addColorStop(.86,f.b);lash.addColorStop(1,f.lc||'#7a3a34');
-      if(f.sh){x.save();x.fillStyle=f.sh;x.filter='blur(6px)';x.beginPath();x.moveTo(-W*.3,-HU);x.quadraticCurveTo(W*.6,-HU*1.1-6,W+8,-t-7);x.quadraticCurveTo(W+6,4,W*.7,Lo*.8+2);x.quadraticCurveTo(W*.8,0,W*.3,-HU*.8);x.closePath();x.fill();x.restore();}
+      if(f.sh){x.save();x.fillStyle=f.sh;x.filter=`blur(${6*C/512}px)`;x.beginPath();x.moveTo(-W*.3,-HU);x.quadraticCurveTo(W*.6,-HU*1.1-6,W+8,-t-7);x.quadraticCurveTo(W+6,4,W*.7,Lo*.8+2);x.quadraticCurveTo(W*.8,0,W*.3,-HU*.8);x.closePath();x.fill();x.restore();}
       if(st!==1){x.save();x.beginPath();up();lo();x.closePath();x.clip();x.fillStyle='#fbf7f8';x.fillRect(-40,-50,80,100);
         // 속눈썹이 드리운 그늘: 경계가 또렷한 한 겹
         x.fillStyle='rgba(128,96,140,.36)';x.beginPath();x.moveTo(-40,-60);x.lineTo(40,-60);x.lineTo(40,-HU*.2);x.quadraticCurveTo(W*.5,-HU*.6,-W*.05,-HU*.62);x.quadraticCurveTo(-W*.7,-HU*.56,-40,HU*.1);x.closePath();x.fill();x.restore();
@@ -179,4 +179,4 @@ function faceAtlas(){const C=512,x=document.createElement('canvas').getContext('
     else{const k=st===1?.62:1,mw=m*(st===1?.72:.98),mh=st===1?5.4:11;x.fillStyle='#7a1e22';x.beginPath();x.moveTo(-mw,my-1.6);x.quadraticCurveTo(0,my-3.4,mw,my-1.6);x.bezierCurveTo(mw*.95,my+mh*.8,mw*.45,my+mh,0,my+mh);x.bezierCurveTo(-mw*.45,my+mh,-mw*.95,my+mh*.8,-mw,my-1.6);x.closePath();x.fill();x.save();x.clip();x.fillStyle='#e2726a';x.beginPath();x.ellipse(0,my+mh*1.02,mw*.7,mh*.5,0,0,7);x.fill();if(st===2){x.fillStyle='#fff8f2';x.fillRect(-mw,my-4,mw*2,4.4);}x.restore();x.lineWidth=1.3;x.stroke();}
     if(st!==2){x.strokeStyle='rgba(206,110,96,.5)';x.lineWidth=1.3;x.beginPath();x.moveTo(-2.8,my+10.5);x.quadraticCurveTo(0,my+11.8,2.8,my+10.5);x.stroke();}
     if(f.sc){x.strokeStyle='#a8483e';x.lineWidth=2;x.beginPath();x.moveTo(27,-36);x.quadraticCurveTo(40,-4,42,36);x.stroke();x.lineWidth=1.1;for(const[a,b]of[[31,-26],[41,20],[42,28]]){x.beginPath();x.moveTo(a-3.4,b+1);x.lineTo(a+3.4,b-1);x.stroke();}}x.restore();}});
-  const t=tex(C*5,C*13,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,{});gl.bindTexture(gl.TEXTURE_2D,t.tex);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,x.canvas);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);R.aniso(gl.TEXTURE_2D);return t;}
+  const t=tex(1,1,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,{});gl.bindTexture(gl.TEXTURE_2D,t.tex);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,x.canvas);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);x.canvas.width=x.canvas.height=1;gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);R.aniso(gl.TEXTURE_2D);return t;}

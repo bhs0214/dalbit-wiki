@@ -1,8 +1,14 @@
 // 노잣돈 · 휴대폰: 손가락으로 걷고, 둘러보고, 누르기
 'use strict';
 const MOB=/touch/.test(location.hash)||matchMedia('(pointer:coarse)').matches&&navigator.maxTouchPoints>0;
+// 지난번에 갑자기 꺼졌으면 어디까지 갔는지 남아 있다. 그럴 때마다 한 단계씩 가볍게 연다
+const RUN={k:'nojatdon-run',on:!/test/.test(location.hash),last:'',lite:0,at:'',
+  mark(t){if(!this.on)return;this.at=t;try{localStorage.setItem(this.k,t);}catch(e){}},
+  clear(){if(this.on)try{localStorage.removeItem(this.k);}catch(e){}}};
+if(RUN.on){try{RUN.last=localStorage.getItem(RUN.k)||'';RUN.lite=+localStorage.getItem('nojatdon-lite')||0;if(RUN.last){RUN.lite=Math.min(3,RUN.lite+1);localStorage.setItem('nojatdon-lite',RUN.lite);}}catch(e){}
+  addEventListener('pagehide',()=>{if(!RUN.lost)RUN.clear();});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(!RUN.lost)RUN.clear();}else if(RUN.at)RUN.mark(RUN.at);});}
 // 휴대폰에서는 사람을 조금 덜 촘촘하게 빚는다
-const MH=MOB?1.3:1;
+const MH=MOB?1.3+RUN.lite*.15:1;
 const TS={on:false,x:0,y:0,run:false,f:null,look:null,held:{},safe:[0,0]};
 if(MOB)document.documentElement.classList.add('touch');
 // 걷는 방향. 오토바이에서는 옆으로만 밀어도 앞으로 간다
