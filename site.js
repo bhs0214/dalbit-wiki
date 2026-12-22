@@ -221,3 +221,10 @@ document.querySelectorAll('.fmaps').forEach(box=>{
     box.hidden=false;
   }).catch(()=>{});
 })();
+
+// 화면 밖에 있는 그림과 지도는 움직임을 쉬게 한다
+(function(){
+  if(!('IntersectionObserver' in window)) return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('rest',!e.isIntersecting)),{rootMargin:'80px'});
+  document.querySelectorAll('.lwrap,.cover2,.comic .cp,.cmap,.trainart').forEach(e=>io.observe(e));
+})();
