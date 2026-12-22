@@ -96,15 +96,26 @@ document.querySelectorAll('.cmap').forEach(map=>{
     if(go&&cur===k){ if(d.in){ inner(d.in); return; } if(d.href){ location.href=d.href; return; } }
     cur=k; els.forEach(x=>x.classList.toggle('on',x===el)); chips.forEach(c=>c.classList.toggle('on',c.dataset.k===k));
     info.innerHTML='<b>'+d.t+'</b>'+(d.z?'<span class="mz">'+d.z+'</span>':'')+'<p>'+d.d+'</p>'+(d.in?'<button type="button" class="min" data-in="'+d.in+'">'+(d.inlabel||'안쪽 보기')+'</button>':'')
-      +(d.href?'<a href="'+d.href+'">'+d.go+' →</a>':'')+(d.href2?'<a href="'+d.href2+'">'+d.go2+' →</a>':'');
+      +(d.href?'<a href="'+d.href+'">'+d.go+'</a>':'')+(d.href2?'<a href="'+d.href2+'">'+d.go2+'</a>':'');
   }
   // 안쪽 지도: 같은 묶음(.dmaps) 안에서 도시 지도 자리에 바꿔 보여 준다
   const box=map.closest('.dmaps');
-  function show(target){ if(!box||!target) return; [...box.children].forEach(m=>{ if(m.classList.contains('cmap')) m.hidden=m!==target; });
+  function show(target){ if(!box||!target) return; const was=[...box.children].find(m=>m.classList.contains('cmap')&&!m.hidden); if(was&&was!==target){ box._prev=was; (box._from=box._from||new Map()).set(target,was); }   // 「돌아가기」가 쓸 바로 앞 지도
+    [...box.children].forEach(m=>{ if(m.classList.contains('cmap')) m.hidden=m!==target; });
+    trail(target); target.classList.remove('menter'); void target.offsetWidth; target.classList.add('menter');
     target.dispatchEvent(new Event('mapshow')); const r=target.getBoundingClientRect(); if(r.top<56||r.top>innerHeight*.5) window.scrollTo({top:r.top+window.scrollY-64,behavior:'smooth'}); }
   function inner(name){ show(box&&box.querySelector('.cmap[data-d="'+name+'"]')); }
+  // 지나온 길: 「도시 › 틈 앞 › 열차 안」. 앞 칸을 누르면 그 지도로 돌아간다 (2026-12-22)
+  function trail(m){ const el=m&&m.querySelector(':scope > .mbar .mtrail'); if(!el) return; const path=[m]; let cur=m, g=0;
+    while(cur&&g++<6){ const b=cur.querySelector(':scope > .mbar .mback'), up=b&&b.dataset.in; let par=null;
+      if(up==='@prev') par=box._from&&box._from.get(cur); else if(up) par=box.querySelector('.cmap[data-d="'+up+'"]'); else if(cur.dataset.d) par=box.querySelector('.cmap:not([data-d])');
+      if(!par||path.includes(par)) break; path.unshift(par); cur=par; }
+    el.innerHTML=path.map((p,i)=>i<path.length-1?'<button type="button" data-i="'+i+'">'+(p.dataset.title||'')+'</button><i aria-hidden="true">›</i>':'<b>'+(p.dataset.title||'')+'</b>').join('');
+    el.onclick=e=>{ const b=e.target.closest('button[data-i]'); if(b) show(path[+b.dataset.i]); }; }
   info.addEventListener('click',e=>{ const b=e.target.closest('.min'); if(b) inner(b.dataset.in); });
-  map.querySelector('.mback')?.addEventListener('click',e=>{ const up=e.currentTarget.dataset.in; if(up) inner(up); else show(box&&box.querySelector('.cmap:not([data-d])')); });   // 위 지도로 (없으면 도시 지도로)
+  map.querySelector('.mback')?.addEventListener('click',e=>{ const up=e.currentTarget.dataset.in;
+    if(up==='@prev'){ show(box&&(box._prev&&box._prev!==map?box._prev:(box.querySelector('.cmap:not([data-d])')||box.querySelector('.cmap')))); return; }   // 여러 곳에서 들어오는 지도(열차 안)는 왔던 곳으로
+    if(up) inner(up); else show(box&&box.querySelector('.cmap:not([data-d])')); });   // 위 지도로 (없으면 도시 지도로)
   map.querySelectorAll('.mfl').forEach(b=>b.addEventListener('click',()=>{ if(!b.classList.contains('on')) inner(b.dataset.in); }));          // 위 막대의 층 버튼
   if(map.dataset.d&&new URLSearchParams(location.search).get('in')===map.dataset.d) setTimeout(()=>show(map),0);
   els.forEach(el=>{
@@ -182,4 +193,31 @@ document.querySelectorAll('.fmaps').forEach(box=>{
   window.addEventListener('scroll',req,{passive:true}); window.addEventListener('resize',req);
   window.addEventListener('routeshow',()=>setTimeout(()=>{ build(); paint(); },0));
   build(); paint();
+})();
+
+// ── 첫 화면 (2026-12-22): 떠도는 소문 하나, 여관 게시판에 붙은 의뢰 몇 개 ──────────────
+(function(){
+  const box=document.querySelector('.rumor'); if(!box) return;
+  let list=[]; try{ list=JSON.parse(box.querySelector('.rm-data').textContent); }catch(e){ return; }
+  if(!list.length) return;
+  const t=box.querySelector('.rm-t'), d=box.querySelector('.rm-d'), a=box.querySelector('.rm-at a'), next=box.querySelector('.rm-next');
+  let i=Math.floor(Math.random()*list.length);
+  function put(){ const r=list[i]; t.textContent=r.t; d.textContent=r.d; a.href=r.h; a.textContent=r.at+' 지도에서 보기'; }
+  if(list.length<2) next.hidden=true;
+  next.addEventListener('click',()=>{ i=(i+1+Math.floor(Math.random()*(list.length-1)))%list.length; put(); });
+  put();
+})();
+(function(){
+  const box=document.querySelector('.iboard[data-src]'); if(!box||!box.dataset.src) return;
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const bare=t=>String(t||'').replace(/^\s*\[[^\]]{1,10}\]\s*/,'');
+  function meta(b){ const m=/^\[의뢰\]\s*([^\n]*)/.exec(String(b||'').replace(/\r/g,'')); const q={floor:'',status:'모집 중'};
+    if(m) m[1].split(';').forEach(p=>{ const [k,...v]=p.split('='); const val=v.join('=').trim(); const key={등급:'floor',층:'floor',상태:'status'}[(k||'').trim()]; if(key&&val) q[key]=val; }); return q; }
+  fetch(box.dataset.src+'?news=1&t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(all=>{
+    const qs=(all||[]).filter(n=>n.section==='의뢰'&&String(n.date)>='2026-12-03'&&meta(n.body).status!=='완료').slice(0,3);
+    box.querySelector('.ib-list').innerHTML=qs.length
+      ? qs.map(n=>{ const q=meta(n.body); return '<li><a href="quests.html"><span class="ib-f">'+esc(q.floor||'여관')+'</span><b>'+esc(bare(n.title))+'</b><span class="ib-s">'+esc(q.status)+'</span></a></li>'; }).join('')
+      : '<li class="ib-none">지금은 붙어 있는 의뢰가 없어요. 새 의뢰가 올라오면 여기에도 보여요.</li>';
+    box.hidden=false;
+  }).catch(()=>{});
 })();
