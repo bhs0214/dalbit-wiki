@@ -3,13 +3,13 @@
 const R={scale:1,ssr:true,ao:true,shadow:true,rainN:9000,stats:{}};
 R.init=function(cv){
   gl=cv.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance',desynchronized:false});if(!gl)throw new Error('WebGL2');
-  if(!gl.getExtension('EXT_color_buffer_float'))throw new Error('float buffer');gl.getExtension('OES_texture_float_linear');
+  if(!gl.getExtension('EXT_color_buffer_float')&&!gl.getExtension('EXT_color_buffer_half_float'))throw new Error('float buffer');gl.getExtension('OES_texture_float_linear');
   const P=R.P={};const fs=SH.fs_vs;
   P.st=program(SH.static_vs,SH.static_fs,'static');P.sk=program(SH.skin_vs,SH.skin_fs,'skin');P.std=program(SH.static_vs,SH.depth_fs,'static depth');P.skd=program(SH.skin_vs,SH.depth_fs,'skin depth');
   P.ao=program(fs,SH.ao_fs,'ao');P.blur=program(fs,SH.blur_fs,'blur');P.amb=program(fs,SH.amb_fs,'ambient');P.light=program(SH.light_vs,SH.light_fs,'light');P.ssr=program(fs,SH.ssr_fs,'ssr');P.part=program(SH.part_vs,SH.part_fs,'particle');
   P.rain=program(SH.rain_vs,SH.rain_fs,'rain');P.down=program(fs,SH.down_fs,'down');P.up=program(fs,SH.up_fs,'up');P.fin=program(fs,SH.final_fs,'final');P.fxaa=program(fs,SH.fxaa_fs,'fxaa');P.copy=program(fs,SH.copy_fs,'copy');
   R.empty=gl.createVertexArray();R.noise=R.mkNoise();
-  const S=R.SM=2048;R.shT=tex(S,S,gl.DEPTH_COMPONENT32F,gl.DEPTH_COMPONENT,gl.FLOAT,{filter:gl.LINEAR});gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_COMPARE_FUNC,gl.LEQUAL);R.shF=fbo([],R.shT);
+  const S=R.SM=MOB?1024:2048;R.shT=tex(S,S,gl.DEPTH_COMPONENT32F,gl.DEPTH_COMPONENT,gl.FLOAT,{filter:gl.LINEAR});gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_COMPARE_FUNC,gl.LEQUAL);R.shF=fbo([],R.shT);
   // 빛·알갱이 묶음
   R.maxL=420;R.lb=new Float32Array(R.maxL*12);R.lvao=gl.createVertexArray();gl.bindVertexArray(R.lvao);R.lvb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,R.lvb);gl.bufferData(gl.ARRAY_BUFFER,R.lb.byteLength,gl.DYNAMIC_DRAW);
   for(let i=0;i<3;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,4,gl.FLOAT,false,48,i*16);gl.vertexAttribDivisor(i,1);}
@@ -24,7 +24,7 @@ R.mkNoise=function(){const n=512,r=RNG(77),d=new Uint8Array(n*n*4);
   for(let i=0;i<n*n;i++){d[i*4]=r()*255;d[i*4+1]=(G[i]-g0)/(g1-g0)*255;d[i*4+2]=(B[i]-b0)/(b1-b0)*255;d[i*4+3]=255;}
   const t=tex(n,n,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,{data:d,wrap:gl.REPEAT});gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);R.aniso(gl.TEXTURE_2D);return t;};
 R.aniso=function(t){const e=gl.getExtension('EXT_texture_filter_anisotropic');if(e)gl.texParameterf(t,e.TEXTURE_MAX_ANISOTROPY_EXT,8);};
-R.resize=function(){const cv=gl.canvas,dpr=Math.min(window.devicePixelRatio||1,1.5);const cw=Math.max(320,Math.round(cv.clientWidth*dpr)),ch=Math.max(180,Math.round(cv.clientHeight*dpr));const w=Math.round(cw*R.scale),h=Math.round(ch*R.scale);
+R.resize=function(){const cv=gl.canvas,dpr=Math.min(window.devicePixelRatio||1,1.5);const cw=Math.max(320,Math.round(cv.clientWidth*dpr)),ch=Math.max(180,Math.round(cv.clientHeight*dpr));const mk=R.scale*(R.mk||1),w=Math.round(cw*mk),h=Math.round(ch*mk);
   if(R.w===w&&R.h===h&&cv.width===cw&&cv.height===ch)return;cv.width=cw;cv.height=ch;R.w=w;R.h=h;
   if(R.T){for(const k in R.T)gl.deleteTexture(R.T[k].tex);for(const k in R.F)gl.deleteFramebuffer(R.F[k].f);}
   const T=R.T={},F=R.F={},HF=[gl.RGBA16F,gl.RGBA,gl.HALF_FLOAT];

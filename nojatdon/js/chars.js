@@ -11,7 +11,7 @@ function dDisk(p,c,r,h,rr=.006){const d=Math.hypot(p[0]-c[0],p[2]-c[2])-r+rr,y=M
 function dSkirt(p,y0,y1,r0,r1,fl,th){const t=sat((p[1]-y0)/(y1-y0));const r=lerp(r0,r1,t)+(fl?fl*Math.cos(Math.atan2(p[2],p[0])*7)*(1-t):0);const d=Math.hypot(p[0],p[2]*1.32)-r;const yy=Math.max(y0-p[1],p[1]-y1);return Math.max(d-th,yy);}
 const evalP=(q,p)=>{switch(q.t){case'c':return dCap(p,q.a,q.b,q.r,q.s===undefined?q.r:q.s);case'e':return dEll(p,q.a,q.r);case'b':return dBox(p,q.a,q.r,q.s||.01);case'd':return dDisk(p,q.a,q.r,q.s);case'k':return dSkirt(p,q.a,q.b,q.r,q.s,q.f||0,q.h||.012);}};
 // 표면 그물(surface nets): 상자 [lo,hi] 를 칸 크기 h 로
-function mesh(prims,lo,hi,h,out,headF){
+function mesh(prims,lo,hi,h,out,headF){h*=MH;
   const nx=Math.ceil((hi[0]-lo[0])/h)+2,ny=Math.ceil((hi[1]-lo[1])/h)+2,nz=Math.ceil((hi[2]-lo[2])/h)+2;const D=new Float32Array(nx*ny*nz).fill(1);
   // 덩어리마다 바깥 상자를 어림해 멀면 건너뛴다
   const bb=prims.map(q=>{const m=.07;const z=(a,b,r)=>[Math.min(a[0],b[0])-r-m,Math.min(a[1],b[1])-r-m,Math.min(a[2],b[2])-r-m,Math.max(a[0],b[0])+r+m,Math.max(a[1],b[1])+r+m,Math.max(a[2],b[2])+r+m];
