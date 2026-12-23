@@ -1,3 +1,4 @@
+var PICV={"art-dex-0.webp":"14d0cc","art-dex-1.webp":"9f09df","art-dex-2.webp":"6ee347","art-dex-3.webp":"e8a839","art-dex-4.webp":"5ee54d","art-dex-5.webp":"a4f076","art-dex-6.webp":"ea3c0a","art-dex-7.webp":"fa6edc","map-chasm-2x.jpg":"739ab3","map-chasm.jpg":"a9e843","map-city-2x.jpg":"798143","map-city.jpg":"1db6bc","map-depart-2x.jpg":"8df586","map-depart.jpg":"e6db5b","map-f1-2x.jpg":"de9f49","map-f1.jpg":"e149fe","map-f2-2x.jpg":"d68fae","map-f2.jpg":"9745ba","map-f3-2x.jpg":"ba577a","map-f3.jpg":"8fbdc2","map-fog-2x.jpg":"36e7f4","map-fog.jpg":"d3298a","map-harbor-2x.jpg":"b42acf","map-harbor.jpg":"a55fbe","map-hospital-2x.jpg":"cd21c3","map-hospital.jpg":"4081d6","map-inn-2x.jpg":"7c7e57","map-inn.jpg":"bc286a","map-inn2-2x.jpg":"426c0e","map-inn2.jpg":"3e6063","map-kelp-2x.jpg":"a2b513","map-kelp.jpg":"4da3a4","map-library-2x.jpg":"6be868","map-library.jpg":"8b8d7a","map-market-2x.jpg":"d9b7c8","map-market.jpg":"8575c6","map-meadow-2x.jpg":"3113b5","map-meadow.jpg":"34b0cd","map-paper-2x.jpg":"9eefbe","map-paper.jpg":"2dc964","map-post-2x.jpg":"83b91d","map-post.jpg":"08125d","map-pub-2x.jpg":"2230dc","map-pub.jpg":"e13034","map-rift-2x.jpg":"dfdc90","map-rift.jpg":"77a2e9","map-room-2x.jpg":"8122c8","map-room.jpg":"a41d6b","map-shore-2x.jpg":"be3546","map-shore.jpg":"a081cf","map-station-2x.jpg":"dde654","map-station.jpg":"cf2938","map-train-2x.jpg":"8b5f33","map-train.jpg":"b37050","map-village-2x.jpg":"b77644","map-village.jpg":"7fca1e","map-wreck-2x.jpg":"9cdf0d","map-wreck.jpg":"1fe38c"};
 // 사이드바 열고 닫기 (모바일)
 const side=document.querySelector('.side'), scrim=document.querySelector('.scrim');
 function toggleSide(on){ side.classList.toggle('open',on); scrim.classList.toggle('on',on); }
@@ -57,6 +58,8 @@ document.querySelectorAll('pre').forEach(pre=>{
   b.onclick=()=>{ navigator.clipboard.writeText(pre.innerText.replace(/^복사\n?/,'').replace(/\n?복사됨 ✓$/,'')).then(()=>{ b.textContent='복사됨 ✓'; setTimeout(()=>b.textContent='복사',1500); }).catch(()=>{}); };
   pre.appendChild(b);
 });
+/* 그림 주소: 빌더가 적어 둔 내용 표시(PICV)를 붙여서, 같은 이름으로 바꿔 올린 그림이 옛것으로 보이지 않게 한다 */
+const picUrl=n=>typeof PICV==='object'&&PICV[n]?n+'?v='+PICV[n]:n;
 
 // ── 새판 전용 ──
 // 술식: 속성 둘 골라 보기 (음+양이면 전등이 깜빡임)
@@ -120,7 +123,7 @@ document.querySelectorAll('pre').forEach(pre=>{
   // 지도에서 그 이야기가 있는 자리를 잘라 보여 준다 (그림 1000×640, 칸 3:2)
   const Z=2.3, cut=(f,z)=>{ const p=Math.min(1,Math.max(0,(f*z-.5)/(z-1))); return [p*100, (f*z-p*(z-1))*100]; };
   function draw(r){ const [px,mx]=cut(r.x/1000,Z), [py,my]=cut(r.y/640,Z*.64*1.5); pic.href=r.h; q.style.left=mx+'%'; q.style.top=my+'%';
-    art.style.cssText='background-image:url(map-'+r.m+(innerWidth>900||devicePixelRatio>1.4?'-2x':'')+'.jpg);background-size:'+Z*100+'% auto;background-position:'+px+'% '+py+'%'; }
+    art.style.cssText='background-image:url('+picUrl('map-'+r.m+(innerWidth>900||devicePixelRatio>1.4?'-2x':'')+'.jpg')+');background-size:'+Z*100+'% auto;background-position:'+px+'% '+py+'%'; }
   let i=Math.floor(Math.random()*list.length);
   function put(){ const r=list[i]; t.textContent=r.t; d.textContent=r.d; a.href=r.h; a.textContent=r.at+' 지도에서 보기'; if(seen) draw(r); }
   if(list.length<2) next.hidden=true;
@@ -154,10 +157,10 @@ document.querySelectorAll('pre').forEach(pre=>{
 // ── 지도 (2026-12-23 새로 씀) ─────────────────────────────
 // 이름표를 누르면 설명 쪽지가 나온다. 같은 곳을 한 번 더 누르면 안쪽 지도(있으면)나 그 페이지로 간다.
 // 넓은 화면: 처음부터 전체가 보인다. 좁은 화면: 글씨를 읽을 수 있는 크기로 깔고 옆으로 밀어서 둘러본다.
-// 주소로 지도를 바로 열었을 때: 글꼴과 그림이 뒤늦게 와서 자리가 밀리면 다시 맞춘다 (그사이 손을 댔으면 그대로 둔다)
-function mapSettle(el){ let hand=false; ['wheel','touchstart','pointerdown','keydown'].forEach(n=>addEventListener(n,()=>{ hand=true; },{once:true,passive:true}));
-  const fix=()=>{ const y=el.getBoundingClientRect().top; if(!hand&&el.offsetParent&&Math.abs(y-64)>6) window.scrollTo({top:y+window.scrollY-64,behavior:'instant'}); };
-  document.fonts?.ready.then(()=>setTimeout(fix,650)); addEventListener('load',()=>setTimeout(fix,900)); }
+// 주소로 바로 왔을 때: 글꼴과 그림이 뒤늦게 와서 자리가 밀리면 다시 맞춘다. 그사이 손을 댔으면 그대로 둔다 (도감도 같이 쓴다)
+function settle(fix){ let hand=false; ['wheel','touchstart','pointerdown','keydown'].forEach(n=>addEventListener(n,()=>{ hand=true; },{once:true,passive:true}));
+  const go=()=>{ if(!hand) fix(); }, ro=new ResizeObserver(go); ro.observe(document.body); setTimeout(()=>ro.disconnect(),7000); setTimeout(go,650); }
+function mapSettle(el){ settle(()=>{ const y=el.getBoundingClientRect().top; if(el.offsetParent&&Math.abs(y-64)>6) window.scrollTo({top:y+window.scrollY-64,behavior:'instant'}); }); }
 document.querySelectorAll('.cmap').forEach(map=>{
   const note=map.querySelector('.minfo'), first=note.innerHTML, D=JSON.parse(map.querySelector('script[type="application/json"]').textContent);
   const sc=map.querySelector('.mscroll'), st=sc.querySelector('.mstage'), img=sc.querySelector('.mimg'), hint=map.querySelector('.mhint');
@@ -272,7 +275,7 @@ document.querySelectorAll('.fmaps').forEach(box=>{
     T.forEach((a,k)=>{ if(k===i) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
     if(bar.scrollWidth>bar.clientWidth) bar.scrollTo({left:T[i].offsetLeft-(bar.clientWidth-T[i].offsetWidth)/2,behavior:turn?'smooth':'auto'});
     paper.classList.remove('turn'); if(turn){ void paper.offsetWidth; paper.classList.add('turn'); }
-    if(i+1<P.length) setTimeout(()=>{ if(cur===i) new Image().src='art-dex-'+(i+1)+'.webp'; },900);                   // 다음 장 그림을 미리 받아 둔다
+    if(i+1<P.length) setTimeout(()=>{ if(cur===i) new Image().src=picUrl('art-dex-'+(i+1)+'.webp'); },900);                   // 다음 장 그림을 미리 받아 둔다
   }
   const at=id=>{ const el=id&&document.getElementById(id); return el?P.findIndex(p=>p===el||p.contains(el)):-1; };
   function move(id,soft){
@@ -290,4 +293,10 @@ document.querySelectorAll('.fmaps').forEach(box=>{
   function sync(scroll){ const id=idOf(location.hash), i=at(id); if(i<0){ if(cur<0) open(0); return; } open(i); if(scroll&&!share) requestAnimationFrame(()=>move(id)); }
   ['hashchange','popstate','routeshow'].forEach(n=>window.addEventListener(n,()=>sync(true)));
   box.classList.add('js'); sync(true);
+  const goal=idOf(location.hash); if(!share&&at(goal)>=0) settle(()=>{ if(idOf(location.hash)===goal) move(goal); });
 })();
+
+/* 여관 1층 그림: 이름표를 누르면 아래 쪽지가 바뀐다. 좁은 화면에서는 카운터가 먼저 보이게 밀어 둔다 */
+(()=>{document.querySelectorAll('.sc').forEach(f=>{const B=[...f.querySelectorAll('.sc-l')],N=[...f.querySelectorAll('.sc-n')],P=f.querySelector('.sc-p');
+ B.forEach((b,i)=>b.addEventListener('click',()=>{B.forEach((c,k)=>c.setAttribute('aria-pressed',k===i));N.forEach((n,k)=>{n.hidden=k!==i})}));
+ let done=0;new IntersectionObserver((E,o)=>{if(!done&&E.some(e=>e.isIntersecting)&&P.clientWidth){done=1;P.scrollLeft=(P.scrollWidth-P.clientWidth)*.33;o.disconnect()}}).observe(P)})})();
