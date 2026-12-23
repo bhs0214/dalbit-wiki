@@ -74,7 +74,7 @@ const picUrl=n=>typeof PICV==='object'&&PICV[n]?n+'?v='+PICV[n]:n;
     if(pair) pair.innerHTML=sel.map(k=>{ const x=box.querySelector('.el[data-k="'+k+'"]'); return '<i style="--c0:'+x.style.getPropertyValue('--c0')+'">'+k+'</i>'; }).join('<em>+</em>');
     out.textContent = sel.length===0 ? '두 개를 골라 보세요.'
       : sel.length===1 ? '하나 더 골라 보세요.'
-      : lamp ? '빛과 어둠이라 서로 지워져요. 아무 능력도 생기지 않고, 깜빡거리는 전등이 돼요.'
+      : lamp ? '빛과 어둠이라 서로 지워져요. 아무 능력도 생기지 않고, 고장 난 전등처럼 깜빡거리기만 해요.'
       : '이 두 속성과 캐릭터 설정을 조합해서 관리진이 술식을 만들어 드려요.';
   }));
 })();
