@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <script>try{var t=localStorage.getItem('dalbit-theme');document.documentElement.dataset.theme=t||'dark';}catch(e){document.documentElement.dataset.theme='dark';}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261225a">
+<link rel="stylesheet" href="style.css?v=20261225c">
 <!-- 본문 글꼴(Pretendard)은 PC 폭에서만 내려받음 -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="(min-width: 901px)">
 <!-- 제목용 명조: 첫 화면을 막지 않도록 늦게 켬 -->
@@ -31,52 +31,55 @@
 <div class="scrim"></div>
 <aside class="side">
   <a class="ws" href="index.html"><span>이름 미정<small>마지막 도시</small></span></a>
-  <nav class="nav"><div class="grp big">플레이어 안내</div><a href="guide.html" class="">어서 와</a><a href="make.html" class="">캐릭터 만들기</a><a href="characters.html" class="">캐릭터 목록 · 신청</a><a href="quests.html" class="">의뢰 게시판</a><div class="grp big">세계관</div><a href="world.html" class="">세계</a><a href="city.html" class="">도시</a><a href="gate.html" class="">열차</a><a href="inn.html" class="on">여관</a><a href="skill.html" class="">술식</a><a href="dex.html" class="">도감</a></nav>
+  <nav class="nav"><div class="grp big">플레이어 안내</div><a href="guide.html" class=""><i class="ns" style="--n:0"></i><span>어서 와</span></a><a href="make.html" class=""><i class="ns" style="--n:1"></i><span>캐릭터 만들기</span></a><a href="characters.html" class=""><i class="ns" style="--n:2"></i><span>캐릭터 목록 · 신청</span></a><a href="quests.html" class=""><i class="ns" style="--n:3"></i><span>의뢰 게시판</span></a><div class="grp big">세계관</div><a href="world.html" class=""><i class="ns" style="--n:4"></i><span>세계</span></a><a href="city.html" class=""><i class="ns" style="--n:5"></i><span>도시</span></a><a href="gate.html" class=""><i class="ns" style="--n:6"></i><span>열차</span></a><a href="inn.html" class="on"><i class="ns" style="--n:7"></i><span>여관</span></a><a href="skill.html" class=""><i class="ns" style="--n:8"></i><span>술식</span></a><a href="dex.html" class=""><i class="ns" style="--n:9"></i><span>도감</span></a></nav>
   <div class="side-foot"><a href="index.html">이름 미정</a><a class="adm" href="admin.html">관리</a></div>
 </aside>
 <main>
   <div class="top">
-    <button class="menu" aria-label="메뉴">☰</button>
+    <button class="menu" type="button" aria-label="메뉴"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.7 6.5c5.2-.7 11-.4 16.6-.3M3.9 12.2c5 .5 10.7-.3 16.2.1M3.6 17.9c5.8-.5 10.8-.1 16.6-.5"/></svg></button>
     <div class="crumb"><a href="index.html">이름 미정</a><span class="sep">/</span><a href="inn.html">여관</a></div>
     <span class="sp"></span>
-    <button class="theme" aria-label="테마 전환">☾</button>
+    <button class="findb" type="button" aria-label="찾아보기" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 3.6c4.300-.2 7.200 2.600 7.100 6.700-.1 4-3 7-6.900 6.900-4.100-.1-7-2.900-6.900-7 .1-3.800 2.900-6.400 6.700-6.600zM15.800 15.600c1.500 1.600 3 3.100 4.800 4.700"/></svg><span>찾아보기</span></button>
+    <button class="theme" type="button" aria-label="밝게, 어둡게 바꾸기"><svg class="sn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.1 7.7c2.5 0 4.3 1.9 4.2 4.3-.1 2.5-2 4.3-4.4 4.2-2.4-.1-4.2-1.9-4.1-4.3.1-2.4 2-4.2 4.3-4.2zM12 2.7l.1 2M12.1 19.3l-.1 2.1M2.7 12.1l2-.1M19.3 12l2.1.1M5.4 5.5l1.5 1.4M17.2 17.1l1.5 1.5M18.6 5.4l-1.4 1.5M6.9 17.1l-1.5 1.5"/></svg><svg class="mn" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 14.3c-1.2 3.3-4.2 5.5-7.7 5.4-4.5-.1-7.9-3.600-7.8-8 .1-3.7 2.4-6.6 5.7-7.5-1.9 4.1-.6 7.7 2.3 9.5 2.3 1.4 4.9 1.5 7.5.6z"/></svg></button>
   </div>
-  <div class="ptop"><i class="pt-i s2" style="--fx:0.12"></i><i class="hc-cut" aria-hidden="true"></i></div>
+  <div class="ptop"><i class="pt-i s2" style="--fx:0.12;background-size:100% 300%;background-position:0 0%"></i><i class="hc-cut" aria-hidden="true"></i></div>
   <div class="page">
     <div class="titlerow"><span class="tmark" aria-hidden="true"></span><h1 class="title">여관</h1></div>
     <article class="doc page-inn">
 <div class="lede"><p>여관은 이 도시의 길드예요. 여기서 의뢰를 받아 틈 너머로 내려가고, 일이 끝나면 여기로 돌아와요.<br class="sb"> 의뢰를 받으면 일행에게 사탕 하나를 줘요. 의뢰를 끝내고 그 사탕을 먹은 한 명만 대가 없이 돌아올 수 있어요. 실패하면 사탕이 녹지 않아서 모두 대가를 치러요.<br class="sb"> 다만 여관은 왜 포기했는지를 봐요. 동료를 구하려고 포기했다면 의뢰를 못 끝냈어도 사탕이 녹아요.</p></div>
 <h2 id="s-inn-1">1층 둘러보기</h2>
 <p>이름표를 누르면 설명이 나와요.</p>
-<figure class="sc"><div class="sc-p"><div class="sc-w"><img src="art-lobby.webp?v=19ec3e" width="1800" height="926" decoding="async" alt="여관 1층 그림. 긴 카운터 위에 사탕이 가득 든 유리 항아리가 있고, 의뢰 게시판 앞에 하루와 뿔 달린 손님이 서 있다. 왼쪽 평상에서는 인간과 영물이 저녁을 먹고, 오른쪽 화로 옆에서는 고양이가 잔다"><button type="button" class="sc-l" style="left:56.3%;top:77.5%;--r:-1.6deg" aria-pressed="true">하루</button><button type="button" class="sc-l" style="left:25.2%;top:71.4%;--r:1.1deg" aria-pressed="false">사탕 항아리</button><button type="button" class="sc-l" style="left:66.2%;top:58.4%;--r:-0.7deg" aria-pressed="false">의뢰 게시판</button><button type="button" class="sc-l" style="left:51.6%;top:43.6%;--r:1.4deg" aria-pressed="false">방 열쇠</button><button type="button" class="sc-l" style="left:85.4%;top:60.0%;--r:-1.1deg" aria-pressed="false">계단</button><button type="button" class="sc-l" style="left:11.5%;top:55.0%;--r:-1.6deg" aria-pressed="false">달빛 정원</button><button type="button" class="sc-l" style="left:13.6%;top:91.0%;--r:1.1deg" aria-pressed="false">저녁상</button><button type="button" class="sc-l" style="left:80.8%;top:93.0%;--r:-0.7deg" aria-pressed="false">화로</button></div></div><p class="sc-h"><span>옆으로 밀면 나머지도 보여요</span><i class="memo-k">초안</i></p><figcaption class="sc-c" aria-live="polite"><p class="sc-n"><b>하루</b>여관 주인이에요. 의뢰를 내주고 방 열쇠를 건네줘요. 처음 왔다면 하루의 안내부터 읽어 보세요. <a href="guide.html">하루의 안내 읽기</a></p><p class="sc-n" hidden><b>사탕 항아리</b>의뢰를 받으면 하루가 여기서 하나를 꺼내 줘요. 일행이 몇 명이든 하나예요. <a href="#s-inn-5">사탕 이야기 보기</a></p><p class="sc-n" hidden><b>의뢰 게시판</b>몇 층에서 무엇을 구해 와야 하는지 적혀 있어요. 뿔 달린 손님이 벌써 한참째 고르고 있네요. <a href="quests.html">지금 붙어 있는 의뢰 보기</a></p><p class="sc-n" hidden><b>방 열쇠</b>객실 열쇠가 걸려 있어요. 그런데 한 자리가 비어 있어요. 누가 가져갔는지 물어도 하루는 말해 주지 않아요.</p><p class="sc-n" hidden><b>계단</b>올라가면 2층에 객실이 있어요. 방에서 쉬면 다 쓴 술식 횟수가 회복돼요. 3층 특실은 늘 잠겨 있어요. <a href="city.html?in=inn2">2층 지도 보기</a> <a href="city.html?in=inn3">3층 지도 보기</a></p><p class="sc-n" hidden><b>달빛 정원</b>안쪽 문을 열면 벚나무와 연못이 있는 정원이 나와요. <a href="city.html?in=inn">1층 지도 보기</a></p><p class="sc-n" hidden><b>저녁상</b>인간과 영물이 한 상에 둘러앉아요. 계약을 맺지 않았어도 밥은 같이 먹어요.</p><p class="sc-n" hidden><b>화로</b>밤새 불이 꺼지지 않아요. 옆에서 자는 고양이는 꼬리가 둘이에요.</p></figcaption></figure>
+<figure class="sc wp"><div class="sc-p"><div class="sc-w"><img src="art-lobby.webp?v=ca6e17" width="1800" height="926" decoding="async" alt="여관 1층 그림. 긴 카운터 위에 사탕이 가득 든 유리 항아리가 있고, 의뢰 게시판 앞에 하루와 사슴뿔 달린 손님이 서 있다. 왼쪽 평상에서는 인간과 영물이 저녁을 먹고, 오른쪽 화로 옆에서는 고양이가 잔다"><button type="button" class="sc-l" style="left:56.3%;top:77.5%;--r:-1.6deg" aria-pressed="true">하루</button><button type="button" class="sc-l" style="left:25.2%;top:71.4%;--r:1.1deg" aria-pressed="false">사탕 항아리</button><button type="button" class="sc-l" style="left:66.2%;top:58.4%;--r:-0.7deg" aria-pressed="false">의뢰 게시판</button><button type="button" class="sc-l" style="left:51.6%;top:43.6%;--r:1.4deg" aria-pressed="false">방 열쇠</button><button type="button" class="sc-l" style="left:85.4%;top:60.0%;--r:-1.1deg" aria-pressed="false">계단</button><button type="button" class="sc-l" style="left:11.5%;top:55.0%;--r:-1.6deg" aria-pressed="false">달빛 정원</button><button type="button" class="sc-l" style="left:13.6%;top:91.0%;--r:1.1deg" aria-pressed="false">저녁상</button><button type="button" class="sc-l" style="left:80.8%;top:93.0%;--r:-0.7deg" aria-pressed="false">화로</button></div></div><p class="sc-h"><span>옆으로 밀면 나머지도 보여요</span><i class="memo-k">초안</i></p><figcaption class="sc-c" aria-live="polite"><p class="sc-n"><b>하루</b>여관 주인이에요. 의뢰를 내주고 방 열쇠를 건네줘요. 처음 왔다면 하루의 안내부터 읽어 보세요. <a href="guide.html">하루의 안내 읽기</a></p><p class="sc-n" hidden><b>사탕 항아리</b>의뢰를 받으면 하루가 여기서 하나를 꺼내 줘요. 일행이 몇 명이든 하나예요. <a href="#s-inn-5">사탕 이야기 보기</a></p><p class="sc-n" hidden><b>의뢰 게시판</b>몇 층에서 무엇을 구해 와야 하는지 적혀 있어요. 사슴뿔 달린 손님이 벌써 한참째 고르고 있네요. <a href="quests.html">지금 붙어 있는 의뢰 보기</a></p><p class="sc-n" hidden><b>방 열쇠</b>객실 열쇠가 걸려 있는데, 고리 하나만 비어 있어요. 누가 가져갔는지 물어도 하루는 말해 주지 않아요.</p><p class="sc-n" hidden><b>계단</b>올라가면 2층에 객실이 있어요. 방에서 쉬면 다 쓴 술식 횟수가 회복돼요. 3층 특실은 늘 잠겨 있어요. <a href="city.html?in=inn2">2층 지도 보기</a> <a href="city.html?in=inn3">3층 지도 보기</a></p><p class="sc-n" hidden><b>달빛 정원</b>안쪽 문을 열면 벚나무와 연못이 있는 정원이 나와요. <a href="city.html?in=inn">1층 지도 보기</a></p><p class="sc-n" hidden><b>저녁상</b>인간과 영물이 한 상에 둘러앉아요. 계약을 맺지 않았어도 밥은 같이 먹어요.</p><p class="sc-n" hidden><b>화로</b>밤새 불이 꺼지지 않아요. 옆에서 자는 고양이는 꼬리가 둘이에요.</p></figcaption></figure>
 <h2 id="s-inn-2">온천탕</h2>
 <p>1층 안쪽, 달빛 정원 옆에 있어요. 틈 너머에 다녀온 사람들이 여기서 몸을 담그고 쉬어요.<br class="sb"> 이 물에 들어가 있으면 다친 데가 더 빨리 나아요.</p>
-<figure class="bth"><img src="art-bath.webp?v=b8e46f" width="1671" height="941" loading="lazy" decoding="async" alt="보름달이 뜬 밤, 김이 오르는 여관 온천탕. 흰 수건을 두른 세 사람이 탕에 앉아 있다. 가운데 하루는 검은 긴 머리에 소뿔과 얼룩무늬 귀, 소꼬리가 있고 눈을 감은 채 활짝 웃고 있다. 왼쪽 사람은 찻잔을 들고 있고, 오른쪽 사람은 수건을 여미고 있다"><figcaption><p>다녀왔어? 그럼 일단 들어와. 다친 데 있으면 더 오래 있고. 등은 사탕 하나 주면 밀어 줄게.</p><p class="by">가운데서 웃고 있는 사람이 여관 주인 하루예요.</p></figcaption></figure>
+<figure class="bth"><img src="art-bath.webp?v=b8e46f" width="1671" height="941" loading="lazy" decoding="async" alt="보름달이 뜬 밤, 김이 오르는 여관 온천탕. 흰 수건을 두른 세 사람이 탕에 앉아 있다. 가운데 하루는 검은 긴 머리에 소뿔과 얼룩무늬 귀, 소꼬리가 있고 눈을 감은 채 활짝 웃고 있다. 왼쪽 사람은 찻잔을 들고 있고, 오른쪽 사람은 수건을 여미고 있다"><figcaption><p>다녀왔어? 그럼 일단 들어와. 다친 데 있으면 더 오래 있고. 등은 사탕 하나 주면 밀어 줄게.</p><p class="by">가운데서 웃고 있는 사람이 여관 주인 하루예요. 머리를 자르기 전 모습이에요.</p></figcaption></figure>
 <h2 id="s-inn-3">여관은 어떤 곳인가요?</h2>
 <p>지금은 다들 길드라고 생각하지만, 이름은 여전히 <strong>여관</strong>이에요.</p>
-<p>여관은 원래 <strong>저승에 온 존재들이 쉬는 곳</strong>이었어요. 세계가 뒤틀리기 전부터 있었어요.<br class="sb"> 천 년 전 사람들이 잠식을 피해 이곳으로 모여들었고, 여관 둘레에 도시가 생겼어요.</p>
+<p>여관은 원래 <strong>저승에 온 이들이 쉬어 가던 곳</strong>이에요. 세계가 뒤틀리기 전부터 있었어요.<br class="sb"> 천 년 전 사람들이 잠식을 피해 이곳으로 모여들었고, 여관 둘레에 도시가 생겼어요.</p>
 <div class="quote"><p>세상이 이렇게 뒤틀린 뒤에도, 여관은 <strong>틈 너머의 어머니</strong> 같은 곳이에요.<br class="sb"> 그래서 틈 너머도 여관의 뜻을 존중해요.</p></div>
 <h2 id="s-inn-4">의뢰를 받으면</h2>
-<div class="steps"><div class="s"><b>의뢰를 받아요</b>의뢰판을 보고 골라요. 몇 층에서 무엇을 구해 와야 하는지 적혀 있어요</div><div class="s"><b>사탕을 받아요</b>일행이 몇 명이든 하나만 줘요. 돌아올 때 써요</div><div class="s"><b>그 층으로 내려가요</b>여관에서 그 층으로 바로 보내 줘요. 걸어서 내려가지 않아요</div><div class="s"><b>끝내고 돌아와요</b>사탕을 먹은 한 명은 대가 없이, 나머지는 대가를 치르고 돌아와요</div></div>
+<div class="steps"><div class="s"><b>의뢰를 받아요</b>게시판을 보고 골라요. 몇 층에서 무엇을 구해 와야 하는지 적혀 있어요</div><div class="s"><b>사탕을 받아요</b>하루가 항아리에서 하나 꺼내 줘요. 돌아올 때 써요</div><div class="s"><b>그 층으로 내려가요</b>여관에서 그 층으로 바로 보내 줘요. 걸어서 내려가지 않아요</div><div class="s"><b>끝내고 돌아와요</b>사탕을 먹은 한 명은 대가 없이, 나머지는 대가를 치르고 돌아와요</div></div>
 <div class="quote"><p>이유는 모르지만, 의뢰로 간 층에서는 <strong>위층이나 아래층으로 갈 수 없어요.</strong></p></div>
 <h2 id="s-inn-5">사탕은 하나예요</h2>
-<p>일행이 몇 명이든 사탕은 하나만 줘요. 의뢰를 끝내고 먹으면 사탕이 녹아서, 먹은 한 명만 대가 없이 돌아와요. 나머지는 대가를 치러요.<br class="sb"> 누가 먹을지는 일행이 정해요.</p>
+<figure class="skn r"><i class="skp" role="img" aria-label="펼친 손바닥에 놓인 사탕 하나" style="background-position:100% 15.789%"></i></figure>
+<p>의뢰를 끝내고 먹으면 사탕이 녹아요. 먹은 한 명만 대가 없이 돌아오고, 나머지는 대가를 치러요.<br class="sb"> 누가 먹을지는 일행이 정해요.</p>
 <h2 id="s-inn-6">의뢰에 실패하면</h2>
 <p>사탕이 녹지 않아요. 일행 모두가 <strong>대가</strong>를 치르고 돌아와야 해요.<br class="sb"> 인간은 그 층에 기억을 두고 나오고, 영물은 몸이 변해요. 층마다 무엇을 잃는지는 <a href="gate.html">열차</a> 페이지에 적어 두었어요.</p>
 <h2 id="s-inn-7">여관은 의미를 중요하게 여겨요</h2>
 <p>여관은 <strong>왜 포기했는지</strong>를 봐요.</p>
-<div class="tbl"><table><thead><tr><th>사탕이 녹는 경우</th><th>사탕이 녹지 않는 경우</th></tr></thead><tbody><tr><td>동료를 구하려고 의뢰를 포기했을 때</td><td>그냥 죽기 싫어서 의뢰를 포기했을 때</td></tr><tr><td>더 큰 목적(대의)을 위해 포기했을 때</td><td></td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th>사탕이 녹는 경우</th><th>사탕이 녹지 않는 경우</th></tr></thead><tbody><tr><td>동료를 구하려고 의뢰를 포기했을 때</td><td>그냥 죽기 싫어서 의뢰를 포기했을 때</td></tr><tr><td>더 큰 일을 위해 의뢰를 포기했을 때</td><td></td></tr></tbody></table></div>
 <div class="quote"><p>얼마나 위험한지는 의뢰서에 처음부터 적혀 있어요. 그걸 알고도 받은 의뢰라서, 죽기 싫어서 포기한 건 봐주지 않아요.</p></div>
 <h2 id="s-inn-8">계약을 끊고 싶을 때</h2>
+<figure class="skn r"><i class="skp" role="img" aria-label="붉은 술이 달린 낡은 무쇠 가위 그림" style="background-position:50% 47.368%"></i></figure>
 <p>말로 맺은 계약은 혼자서 끊기 어려워요. 여관에 부탁하면 도와주지만 돈을 따로 받아요.<br class="sb"> 몸을 엮는 계약은 여관에서도 끊을 수 없어요. 계약 이야기는 <a href="world.html">세계</a> 페이지에 있어요.</p>
 <h2 id="s-inn-9">도시에서는</h2>
 <p>틈 너머로 가지 않는 날도 있어요.</p>
 <ul><li>가끔 틈에서 빠져나온 요괴를 잡아요</li><li>그냥 도시에서 일상을 보내요</li></ul>
 <p>지금 붙어 있는 의뢰는 <a href="quests.html">의뢰 게시판</a>에서 볼 수 있어요.</p>
     </article>
-<div class="pager"><a class="prev" href="gate.html"><small>‹ 이전</small>열차</a><a class="next" href="skill.html"><small>다음 ›</small>술식</a></div><footer class="foot"><div class="fl"><b>이름 미정</b><span>마지막 도시</span></div><nav><a href="guide.html">어서 와</a><a href="make.html">캐릭터 만들기</a><a href="characters.html">캐릭터 목록</a><a href="quests.html">의뢰 게시판</a></nav></footer>
+<div class="pager"><a class="prev" href="gate.html"><i class="ns" style="--n:6"></i><span><small>앞쪽</small>열차</span></a><a class="next" href="skill.html"><i class="ns" style="--n:8"></i><span><small>다음 쪽</small>술식</span></a></div><footer class="foot"><div class="fl"><b>이름 미정</b><span>마지막 도시</span></div><nav><a href="guide.html">어서 와</a><a href="make.html">캐릭터 만들기</a><a href="characters.html">캐릭터 목록</a><a href="quests.html">의뢰 게시판</a></nav></footer>
   </div>
 </main>
-<script src="site.js?v=20261225a" defer></script>
+<script src="site.js?v=20261225c" defer></script>
 </body>
 </html>
