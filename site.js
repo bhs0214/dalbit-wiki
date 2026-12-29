@@ -283,17 +283,18 @@ document.querySelectorAll('.fmaps').forEach(box=>{
   let cur=-1;
   function open(i,turn){
     if(i===cur) return; cur=i;
+    P[i].classList.add('on');                                                                                                                      // 한 번 펼친 장만 그림을 받는다 (dex.css 의 .dxjs)
     P.forEach((p,k)=>{ if(k===i) p.removeAttribute('hidden'); else p.setAttribute('hidden',HID); });
     T.forEach((a,k)=>{ if(k===i) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
     if(bar.scrollWidth>bar.clientWidth) bar.scrollTo({left:T[i].offsetLeft-(bar.clientWidth-T[i].offsetWidth)/2,behavior:turn?'smooth':'auto'});
     paper.classList.remove('turn'); if(turn){ void paper.offsetWidth; paper.classList.add('turn'); }
-    const nx=SH[i+1]; if(nx&&nx!==SH[i]) setTimeout(()=>{ if(cur===i) new Image().src=picUrl('art-'+nx+'.webp'); },900);                   // 다음 장 그림을 미리 받아 둔다
+    const nx=SH[i+1]; if(nx&&nx!==SH[i]&&!(navigator.connection&&navigator.connection.saveData)) setTimeout(()=>{ if(cur===i) new Image().src=picUrl('art-'+nx+'.webp'); },900);                   // 다음 장 그림을 미리 받아 둔다
   }
   const at=id=>{ const el=id&&document.getElementById(id); return el?P.findIndex(p=>p===el||p.contains(el)):-1; };
   function move(id,soft){
     const el=document.getElementById(id), whole=P.includes(el), r=(whole?box:el).getBoundingClientRect();
     if(whole&&r.top>=0&&r.top<innerHeight*.4) return;
-    window.scrollTo({top:r.top+scrollY-(whole?(innerWidth<=700?44:62):84),behavior:soft?'smooth':'instant'});
+    window.scrollTo({top:r.top+scrollY-(innerWidth<1200?(whole?44:100):(whole?62:84)),behavior:soft?'smooth':'instant'});
   }
   box.addEventListener('click',e=>{
     const a=e.target.closest('a[href^="#dx-"]'); if(!a||e.ctrlKey||e.metaKey||e.shiftKey) return;
