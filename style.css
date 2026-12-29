@@ -1539,30 +1539,30 @@ a:hover>.pic::after,a:focus-visible>.pic::after{border-color:#f0d594}
 @media(max-width:560px){ .scr{float:none;display:block;width:78%;margin:0 0 4px} }
 main{overflow-x:clip}
 @supports not (overflow-x:clip){ body{overflow-x:hidden} }
-.comic{display:grid;gap:30px;width:min(1000px,calc(100vw - var(--sidew) - 72px));margin-top:44px;margin-bottom:46px;padding:40px 34px 46px;background:var(--pslip);color:var(--ink);box-shadow:var(--slipsh);container:comic/inline-size}
+.comic{display:grid;gap:22px;width:min(1000px,calc(100vw - var(--sidew) - 72px));margin-top:44px;margin-bottom:46px;padding:38px 28px 44px;background:var(--pslip);color:var(--ink);box-shadow:var(--slipsh);container:comic/inline-size}
 .comic::before,.comic::after{content:'';position:absolute;top:-19px;width:146px;height:47px;background:var(--i-tape) 0 0/100% 200% no-repeat}
 .comic::before{left:-46px;transform:rotate(-36deg)}.comic::after{right:-46px;background-position:0 100%;transform:rotate(34deg)}
-.comic .crow{display:grid;gap:22px;align-items:start}
+.comic .crow{display:grid;gap:16px;align-items:start}
+.comic .c01{display:contents}
 .comic .cp{position:relative;margin:0}
-.comic .art{width:100%;background:url(img/art-cm.webp?v=cb0753) 0 0/100% auto no-repeat}
-.comic figcaption{margin:0}
-.comic .cbx{position:absolute;max-width:none;white-space:nowrap;margin:0;padding:7px 17px 9px;background:#fdf7e6;color:var(--ink);border:2px solid #2a201a;border-radius:210px 12px 190px 14px/14px 190px 12px 210px;font-family:var(--hand);font-weight:700;font-size:20px;line-height:1.32;letter-spacing:-.03em;word-break:keep-all}
-.comic .cbx strong{font-weight:700;color:#a4321f}
-.comic .tl{left:-9px;top:-10px;transform:rotate(-.8deg)}.comic .tr{right:-9px;top:-10px;transform:rotate(.7deg)}
-.comic .bl{left:-9px;bottom:-8px;transform:rotate(-.6deg)}.comic .br{right:-9px;bottom:-8px;transform:rotate(.7deg)}
-.comic .bc{left:50%;bottom:-14px;font-size:23px;transform:translateX(-50%) rotate(-.5deg)}
-.comic .bw{left:50%;bottom:-12px;text-align:center;transform:translateX(-50%) rotate(-.6deg)}
-.comic .c0{left:46%;bottom:13%;font-size:22px;transform:rotate(-.8deg)}
-.comic .c0::before{content:'';position:absolute;left:-15px;top:9px;width:22px;height:17px;background:#fdf7e6;border:solid #2a201a;border-width:0 0 2px 2px;transform:skewX(38deg) rotate(8deg);clip-path:polygon(-20% -20%,78% -20%,78% 120%,-20% 120%)}
-.comic .who{margin-right:10px;font-weight:700;color:#a4321f}
-@media(max-width:900px){.comic{width:auto;margin:40px -8px 40px;padding:30px 16px 30px}.comic::before{left:-30px}.comic::after{right:-30px}}
-@media(max-width:700px){.comic{gap:20px;margin:36px -14px 40px;padding:30px 12px 26px}}
+.comic .art{width:100%;background:url(img/art-cm.webp?v=1ef0a4) 0 0/100% auto no-repeat}
+.comic .art.n{display:none}
+.comic figcaption{margin:0;padding:10px 14px 0 18px;font-family:var(--hand);font-weight:700;font-size:21px;line-height:1.42;letter-spacing:-.03em;color:#2e231d;word-break:keep-all;text-wrap:pretty}
+.comic figcaption p{margin:0 0 6px;max-width:none}
+.comic figcaption strong{font-weight:700;color:#a4321f}
+.comic .who{display:block;margin:0;font-weight:700;font-size:22px;color:#a4321f}
+.comic .cp0 figcaption{position:absolute;left:68%;right:4%;top:50%;padding:0;font-size:28px;line-height:1.36;transform:translateY(-52%)}
+.comic .cp1 figcaption{position:absolute;left:47%;right:3%;top:7%;padding:0;font-size:25px;line-height:1.4}
+.comic .cp6 figcaption{padding-top:12px;text-align:center;font-size:24px}
+@media(max-width:900px){.comic{width:auto;margin:40px -8px 40px}.comic::before{left:-30px}.comic::after{right:-30px}}
+@media(max-width:700px){.comic{margin:36px -14px 40px;padding:32px 15px 32px}}
 @container comic (max-width:800px){
-  .comic figcaption{padding:7px 10px 0}
-  .comic .cbx,.comic .c0,.comic .bc,.comic .bw{position:static;margin:0;padding:0;border:0;border-radius:0;background:none;transform:none;white-space:normal;font-size:20px;line-height:1.4;text-align:left;text-wrap:balance}
-  .comic .cbx br,.comic .c0::before{display:none}
+  .comic figcaption,.comic .cp0 figcaption,.comic .cp1 figcaption,.comic .cp6 figcaption{position:static;padding:7px 8px 0 12px;transform:none;font-size:21px;line-height:1.42;text-align:left}
+  .comic .who{display:inline;margin-right:10px;font-size:inherit}
+  .comic .c01{display:grid}.comic .c01 .art.w{display:none}.comic .c01 .art.n{display:block}
+  .comic figcaption br{display:none}
 }
-@container comic (max-width:560px){ .comic .crow{display:contents} .comic .cbx,.comic .c0,.comic .bc,.comic .bw{font-size:21px} }
+@container comic (max-width:560px){ .comic .crow,.comic .c01{display:contents}.comic .art.w{display:none}.comic .art.n{display:block}.comic figcaption p{margin-bottom:4px} }
 .ltr{display:flow-root}
 .doc.page-guide .ltr h2{clear:both}
 .gp{position:relative;z-index:1;float:right;width:min(45%,356px);margin:4px -84px 16px 34px;padding:11px 11px 0;background:#fbf6ea;box-shadow:0 16px 22px -16px rgba(40,20,10,.8),0 1px 4px rgba(40,20,10,.35);transform:rotate(1.7deg)}
