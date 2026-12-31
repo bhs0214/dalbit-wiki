@@ -2044,6 +2044,7 @@ html.finding{overflow:hidden}
   .fmenu .dish .dk{margin:0}
   .dk.sm,.ent:nth-of-type(even) .dk.sm{width:min(31%,176px)}.dk.sm>i{height:auto;aspect-ratio:4/3}
 }
+@media (max-width:372px){.letter .doo.td{width:118px}.doo.td>i{height:88px}}
 @media (min-width:901px) and (max-width:1199px){.doc .dx{width:auto;margin:26px -34px 40px;left:auto;transform:none}}
 @media (max-width:900px){.doc .dx{width:auto;left:auto;transform:none}}
 @media (max-width:1199px){.herb .dk.bk,.ent:nth-of-type(even) .herb .dk.bk{width:min(230px,100%);height:306px}}
